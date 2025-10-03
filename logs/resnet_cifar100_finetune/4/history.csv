@@ -1,0 +1,2 @@
+train_embed_loss,train_loss,train_time,valid_acc,valid_embed_acc,valid_history_embed_acc,valid_loss,valid_time
+0.0,4.235371418096955,68.51744318008423,13.8,0,1.0,3.763080514907837,6.863587379455566

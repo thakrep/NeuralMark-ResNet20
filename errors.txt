@@ -1,0 +1,39 @@
+# Known Issues and Fixes
+
+## Issue 1: Device Mismatch in `torch.masked_select`
+### Description:
+When running the `finetune.sh` script, the following error occurred:
+```
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu! (when checking argument for argument mask in method wrapper_CUDA__masked_select)
+```
+### Root Cause:
+In the `extract_param` method of the `EmbedRegularization` class (in `tools/embed_loss.py`), the `mask` tensor was on the CPU while the `weight` tensor was on the GPU.
+
+### Fix:
+Ensure that the `mask` tensor is moved to the same device as the `weight` tensor before performing the `torch.masked_select` operation.
+```python
+mask = S_repeated.to(weight.device) == 1  # Ensure mask is on the same device as weight
+weight = torch.masked_select(weight, mask)
+```
+
+---
+
+## Issue 2: Device Mismatch in `torch.matmul`
+### Description:
+When running the `finetune.sh` script, the following error occurred:
+```
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu! (when checking argument for argument mat2 in method wrapper_CUDA_mm)
+```
+### Root Cause:
+In the `forward` method of the `EmbedRegularization` class (in `tools/embed_loss.py`), the `self.key` tensor was on the CPU while the `weight_extraction` tensor was on the GPU.
+
+### Fix:
+Ensure that the `self.key` tensor is moved to the same device as the `weight_extraction` tensor before performing the `torch.matmul` operation.
+```python
+pred_sig = torch.matmul(weight_extraction, self.key.to(weight_extraction.device))
+```
+
+---
+
+### Notes:
+Both issues were caused by device mismatches between tensors. Always ensure that tensors involved in operations are on the same device (e.g., `cuda:0` or `cpu`).

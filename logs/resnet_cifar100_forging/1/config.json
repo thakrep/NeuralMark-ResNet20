@@ -1,0 +1,18 @@
+{
+    "action": "forging",
+    "seed": 42,
+    "arch": "resnet",
+    "batch_size": 64,
+    "epochs": 1,
+    "lr": 0.01,
+    "scheduler": "scheduler.json",
+    "dataset": "cifar100",
+    "filter_strength": 4,
+    "lambda": 1,
+    "watermark_std": 1,
+    "watermark_k0": 512,
+    "watermark_siglen": 256,
+    "watermark_seed": 110,
+    "pruning_rate": 0.4,
+    "pretrained_path": "logs/resnet_cifar100_pruning/1/models/final.pth"
+}

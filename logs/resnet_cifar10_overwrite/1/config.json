@@ -1,0 +1,18 @@
+{
+    "action": "overwrite",
+    "seed": 42,
+    "arch": "resnet",
+    "batch_size": 64,
+    "epochs": 100,
+    "lr": 0.001,
+    "scheduler": "scheduler.json",
+    "dataset": "cifar10",
+    "filter_strength": 4,
+    "lambda": 1.0,
+    "watermark_std": 1,
+    "watermark_k0": 512,
+    "watermark_siglen": 256,
+    "watermark_seed": 5,
+    "pruning_rate": 0.4,
+    "pretrained_path": "logs/resnet_cifar100_train/1/models/final.pth"
+}
